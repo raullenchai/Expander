@@ -186,7 +186,7 @@ pub async fn run_command<'a, Cfg: GKREngine + 'static>(
                 Circuit::<Cfg::FieldConfig>::prover_load_circuit::<Cfg>(&circuit_file, mpi_config);
             let prover = Prover::<Cfg>::new(mpi_config.clone());
 
-            circuit.prover_load_witness_file(&witness_file, mpi_config);
+            circuit.load_witness_allow_padding_testing_only(&witness_file, mpi_config);
             let (claimed_v, proof) = prove::<Cfg>(&mut circuit, mpi_config.clone());
 
             if prover.mpi_config.is_root() {
@@ -221,7 +221,7 @@ pub async fn run_command<'a, Cfg: GKREngine + 'static>(
 
             println!("loading witness file");
 
-            circuit.verifier_load_witness_file(&witness_file, &verifier.mpi_config);
+            circuit.load_witness_allow_padding_testing_only(&witness_file, &verifier.mpi_config);
 
             println!("loading proof file");
 

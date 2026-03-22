@@ -39,6 +39,9 @@ async fn main() {
         (FiatShamirHashType::SHA256, PolynomialCommitmentType::Orion, FieldType::M31x16) => {
             run_command::<M31x16ConfigSha2OrionVanilla>(&expander_exec_args, &mpi_config).await;
         }
+        (FiatShamirHashType::SHA256, PolynomialCommitmentType::Raw, FieldType::M31x16) => {
+            run_command::<M31x16ConfigSha2RawVanilla>(&expander_exec_args, &mpi_config).await;
+        }
         (FiatShamirHashType::Poseidon, PolynomialCommitmentType::Raw, FieldType::M31x16) => {
             run_command::<M31x16ConfigPoseidonRawVanilla>(&expander_exec_args, &mpi_config).await;
         }

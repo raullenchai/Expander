@@ -36,7 +36,7 @@ impl<F: Field> IOPProof<F> {
 /// is a list of evaluations.
 #[derive(Clone, Debug, Default, PartialEq, Eq, ExpSerde)]
 pub struct IOPProverMessage<F: Field> {
-    pub(crate) evaluations: Vec<F>,
+    pub evaluations: Vec<F>,
 }
 
 /// Prover State of a PolyIOP.
